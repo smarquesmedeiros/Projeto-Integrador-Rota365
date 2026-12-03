@@ -35,6 +35,9 @@
     const saudacao = document.getElementById('saudacao-header');
     if (saudacao) saudacao.classList.toggle('d-none', !logado);
 
+    // NOVO: se deslogou, garante que o menu não fique aberto
+    if (!logado) fecharDropdown();
+
     // NOVO: ao carregar, ao sair da conta ou ao deslogar em outra aba
     exigirLogin();
   }
@@ -42,6 +45,21 @@
   function fecharModalLogin() {
     const modal = document.getElementById('loginModal');
     if (modal) bootstrap.Modal.getOrCreateInstance(modal).hide();
+  }
+
+    // NOVO: ajusta o caminho de "Meus cadastros" conforme a pasta da página
+  function ajustarLinkCadastros() {
+    const link = document.getElementById('meus-cadastros-link');
+    if (link) link.setAttribute('href', raiz + 'pages/365hub.html');
+
+    const img = document.getElementById('profile');
+    if (img) img.setAttribute('src', raiz + 'assets/images/profile.png');
+  }
+
+  // NOVO: fecha o dropdown (usado ao sair ou ao deslogar em outra aba)
+  function fecharDropdown() {
+    const toggle = document.getElementById('profile-toggle');
+    if (toggle) bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -81,20 +99,44 @@
     }
 
     // ---------- ÍCONE DE PERFIL ----------
-    const profile = document.getElementById('profile');
-    if (profile) {
-      profile.addEventListener('click', function (e) {
+        // NOVO
+    ajustarLinkCadastros();
+
+    // ---------- ÍCONE DE PERFIL + DROPDOWN ----------
+    const profileToggle = document.getElementById('profile-toggle');
+    if (profileToggle) {
+      profileToggle.addEventListener('click', function (e) {
         e.preventDefault();
 
         if (estaLogado()) {
-          if (confirm('Deseja sair da conta?')) {
-            localStorage.removeItem('logado');
-            localStorage.removeItem('tipoUsuario');
-            atualizarHeader();
-          }
+          bootstrap.Dropdown.getOrCreateInstance(profileToggle).toggle();
         } else {
           const modal = document.getElementById('loginModal');
           if (modal) bootstrap.Modal.getOrCreateInstance(modal).show();
+        }
+      });
+    }
+
+    // ---------- SAIR ----------
+    const sair = document.getElementById('sair-btn');
+    if (sair) {
+      sair.addEventListener('click', function () {
+        localStorage.removeItem('logado');
+        localStorage.removeItem('tipoUsuario');
+        fecharDropdown();
+        atualizarHeader();
+      });
+    }
+    
+        // ---------- VOLTAR (modal de login) ----------
+    const voltarLogin = document.getElementById('voltar-login-btn');
+    if (voltarLogin) {
+      voltarLogin.addEventListener('click', function () {
+        if (paginaProtegida() && !estaLogado()) {
+          // Página protegida sem login: volta para o index
+          window.location.href = raiz + 'index.html';
+        } else {
+          fecharModalLogin();
         }
       });
     }

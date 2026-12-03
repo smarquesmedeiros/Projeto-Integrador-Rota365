@@ -174,3 +174,31 @@ main {
     padding-top: 100px;
   }
 }
+
+#profile-toggle {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+#menu-usuario {
+  min-width: 190px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  padding: 8px;
+}
+
+#menu-usuario .dropdown-item {
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+#menu-usuario .dropdown-item:hover,
+#menu-usuario .dropdown-item:focus,
+#menu-usuario .dropdown-item:active {
+  background-color: #ff6f00;
+  color: #fff;
+}

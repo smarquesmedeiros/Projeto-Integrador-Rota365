@@ -41,9 +41,25 @@
       <button type="button" class="btn btn-link" id="entrarheader-btn" data-bs-toggle="modal" data-bs-target="#loginModal">Entrar</button>
       <button type="button" class="btn btn-link" id="cadastrarheader-btn" data-bs-toggle="modal" data-bs-target="#cadastroModal">Cadastrar</button>
       <span class="btn btn-link d-none" id="saudacao-header">Olá, Ricardo!</span>
-      <a href="#">
-        <img src="../assets/images/profile.png" alt="profile" id="profile">
-      </a>
+      <div class="dropdown">
+        <a href="#" id="profile-toggle" role="button" aria-expanded="false" aria-label="Menu do usuário">
+          <img src="assets/images/profile.png" alt="profile" id="profile">
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end" id="menu-usuario">
+          <li>
+            <a class="dropdown-item" id="meus-cadastros-link" href="pages/365hub.html">
+              <i class="bi bi-car-front me-2"></i>Meus cadastros
+            </a>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <button type="button" class="dropdown-item" id="sair-btn">
+              <i class="bi bi-box-arrow-right me-2"></i>Sair
+            </button>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </header>
@@ -219,10 +235,9 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-body">
-        <button type="button" class="btn-voltar" data-bs-dismiss="modal" aria-label="Voltar">
+        <button type="button" class="btn-voltar" id="voltar-login-btn" aria-label="Voltar">
           <i class="bi bi-arrow-left"></i>
         </button>
-
         <img src="../assets/images/logo.png" alt="logo" class="modal-img">
 
         <div class="divider-text">Acesse com uma das suas contas a seguir</div>

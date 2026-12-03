@@ -24,7 +24,7 @@
     <header id="header">
         <div class="container">
             <div class="logo">
-            <a href="index.html">
+            <a href="../index.html">
                 <img src="../assets/images/logo.png" alt="logo" width="150" id="logo">
             </a>
             </div>
@@ -40,9 +40,25 @@
               <button type="button" class="btn btn-link" id="entrarheader-btn" data-bs-toggle="modal" data-bs-target="#loginModal">Entrar</button>
               <button type="button" class="btn btn-link"  id="cadastrarheader-btn" data-bs-toggle="modal" data-bs-target="#cadastroModal">Cadastrar</button>
               <span class="btn btn-link d-none" id="saudacao-header">Olá, Ricardo!</span>
-              <a href="#">
-                <img src="../assets/images/profile.png" alt="profile" id="profile">
-              </a>
+              <div class="dropdown">
+                <a href="#" id="profile-toggle" role="button" aria-expanded="false" aria-label="Menu do usuário">
+                  <img src="assets/images/profile.png" alt="profile" id="profile">
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end" id="menu-usuario">
+                  <li>
+                    <a class="dropdown-item" id="meus-cadastros-link" href="pages/365hub.html">
+                      <i class="bi bi-car-front me-2"></i>Meus cadastros
+                    </a>
+                  </li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li>
+                    <button type="button" class="dropdown-item" id="sair-btn">
+                      <i class="bi bi-box-arrow-right me-2"></i>Sair
+                    </button>
+                  </li>
+                </ul>
+              </div>
             </div>
         </div>
     </header>
